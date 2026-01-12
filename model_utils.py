@@ -3,13 +3,10 @@ import numpy as np
 import tensorflow as tf
 from ultralytics import YOLO
 
-# Carrega o modelo YOLOv8
 model_yolo = YOLO("yolov8n.pt")
 
-# Carrega o modelo de classificação de resíduos
 model_recycling = tf.keras.models.load_model("modelo_reciclavel.h5")
 
-# Função que processa a imagem e retorna os objetos detectados
 def process_objects(frame):
     objeto_id = 0
     conf_threshold = 0.1
@@ -40,7 +37,7 @@ def process_objects(frame):
             "objeto": "Imagem_inteira",
             "categoria": class_name,
             "confianca": confidence,
-            "caixa": [0, 0, largura, altura]  # pixels absolutos - OK
+            "caixa": [0, 0, largura, altura] 
         })
 
     else:
@@ -58,7 +55,6 @@ def process_objects(frame):
                 print(f"Detecção ignorada: objeto muito grande ({area_caixa / area_imagem * 100:.1f}%)")
                 continue
 
-            # Recorte e classificação
             objeto = frame[y1:y2, x1:x2]
             objeto_resized = cv2.resize(objeto, (224, 224))
             objeto_resized = objeto_resized / 255.0
@@ -75,10 +71,9 @@ def process_objects(frame):
                 "objeto": f"Obj_{objeto_id}",
                 "categoria": class_name,
                 "confianca": confidence,
-                "caixa": [x1, y1, x2, y2]          # ← Correto! Pixels absolutos originais
+                "caixa": [x1, y1, x2, y2] 
             })
 
-    # Ordenar por confiança (opcional, mas melhora a UX)
     result_objs.sort(key=lambda x: x["confianca"], reverse=True)
     
     return result_objs

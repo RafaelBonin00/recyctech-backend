@@ -1,7 +1,7 @@
-from fastapi import FastAPI, File, UploadFile, Form  # Importando Form aqui
+from fastapi import FastAPI, File, UploadFile, Form
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-from model_utils import process_objects  # Certifique-se de que esta função esteja no model_utils.py
+from model_utils import process_objects 
 import cv2
 import numpy as np
 
@@ -14,12 +14,12 @@ app = FastAPI(title="EcoVision API")
 # CORS - Permite que o frontend local acesse a API
 # =========================
 origins = [
-    "http://127.0.0.1:5500",  # Front-end local
+    "https://bonincompras.github.io/recyctech-front/",
 ]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,  # Permite acesso de origens específicas
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -46,14 +46,14 @@ async def analisar_imagem(file: UploadFile = File(...)):
         if image is None:
             raise ValueError("Não foi possível decodificar a imagem.")
 
-        # Realizar a previsão (analisando a imagem por inteiro ou por objeto)
+
         result = process_objects(image)
 
         return JSONResponse(content={"objetos": result})
 
     except Exception as e:
-        # Logando o erro completo no console para ajudar a diagnosticar o problema
-        print(f"Erro ao processar a imagem: {str(e)}")  # Detalhe do erro no backend
+
+        print(f"Erro ao processar a imagem: {str(e)}")
         return JSONResponse(
             {"erro": f"Erro ao analisar a imagem: {str(e)}"},
             status_code=500
@@ -62,11 +62,10 @@ async def analisar_imagem(file: UploadFile = File(...)):
 # --- Salvar feedback (retorno simples) ---
 @app.post("/feedback")
 async def salvar_feedback(
-    categoria: str = Form(...),  # Categoria analisada (Plástico, Metal, etc.)
-    feedback: str = Form(...),   # Feedback do usuário
+    categoria: str = Form(...), 
+    feedback: str = Form(...),   
 ):
     try:
-        # Apenas retorna uma confirmação simples
         return {"status": "feedback salvo"}
 
     except Exception as e:

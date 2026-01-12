@@ -1,5 +1,5 @@
-fastapi
-uvicorn
-tensorflow
-opencv-python-headless
-ultralytics
+fastapi==0.95.2
+uvicorn==0.22.0
+tensorflow==2.13.0
+opencv-python-headless==4.8.1.78
+ultralytics==8.0.58
